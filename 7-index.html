@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>branches · dos voces, un resultado y una duda</title>
+<meta name="theme-color" content="#161215">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="36" height="36">
+  <div><h1>branches</h1><p class="lema">Una voz pregunta. La otra responde hasta dejarla satisfecha. El cuervo duda desde la rama.</p></div>
+  <div class="acciones"><button id="btnSonido" class="ghost" type="button" aria-pressed="true"></button> <button id="btnGuia" class="ghost" type="button" aria-expanded="false" aria-controls="guia">Guía</button></div>
+</header>
+<svg class="rama" viewBox="0 0 360 120" role="img" aria-label="Una rama con dos agapornis y, al otro extremo, un cuervo escéptico con una moneda brillante en el pico">
+  <path d="M5 92 C90 84 170 98 250 90 S335 84 356 80" stroke="#6b4f3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M120 92 l-18 -14 M240 92 l22 -16" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/>
+  <g><ellipse cx="60" cy="68" rx="22" ry="20" fill="#ffb800"/><circle cx="48" cy="60" r="3" fill="#161215"/><path d="M40 64l-10 3 10 3z" fill="#ff7a00"/><path d="M52 86v6M68 86v6" stroke="#b9aaa0" stroke-width="3" stroke-linecap="round"/></g>
+  <g><ellipse cx="108" cy="70" rx="22" ry="20" fill="#5fd7e6"/><circle cx="120" cy="62" r="3" fill="#161215"/><path d="M128 66l10 3-10 3z" fill="#ff7a00"/><path d="M100 88v6M116 88v6" stroke="#b9aaa0" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="cuervo-svg">
+    <path d="M300 62 L346 94 L338 98 L326 92 L334 104 L322 100 L296 80z" fill="#14111a"/>
+    <path d="M262 40 C246 40 240 56 246 70 C252 86 276 92 296 84 C312 76 316 54 302 44 C292 36 276 36 262 40z" fill="#1d1824"/>
+    <path d="M268 56 C282 54 300 62 306 78 C290 90 268 86 258 72 C256 64 260 58 268 56z" fill="#2c2536"/>
+    <path d="M274 62 C288 64 298 70 302 78" stroke="#4a4160" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M270 68 C284 70 292 76 296 82" stroke="#4a4160" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M248 52 C252 36 266 28 278 32 C290 36 288 50 278 54z" fill="#1d1824"/>
+    <circle cx="256" cy="42" r="14" fill="#1d1824"/>
+    <path d="M246 38 C228 36 218 44 214 52 C224 52 232 54 244 52z" fill="#0d0b11"/>
+    <path d="M244 52 C232 54 224 52 214 52 C222 58 234 60 246 58z" fill="#2b2530"/>
+    <path d="M246 38 L258 34" stroke="#0d0b11" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="254" cy="40" r="4.2" fill="#e9d9a8"/><circle cx="253" cy="40" r="2.2" fill="#0d0b11"/><circle cx="252.2" cy="39" r=".8" fill="#fff"/>
+    <path d="M247 34 L261 37" stroke="#0d0b11" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M266 28 L270 22 L272 30z" fill="#1d1824"/>
+    <path d="M264 90 v8 M282 92 v6" stroke="#8a7d72" stroke-width="3" stroke-linecap="round"/>
+    <path d="M258 98 h12 M276 98 h12" stroke="#8a7d72" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="218" cy="86" r="5.5" fill="#ffd54a" stroke="#fff3b0" stroke-width="1.5"/><path d="M215.5 86h5M218 83.5v5" stroke="#d9a400" stroke-width="1"/>
+    <path d="M196 90 l4 -6 l4 6z" fill="#7fe3f0" stroke="#d8fbff" stroke-width="1"/>
+    <text x="226" y="22" font-size="11" fill="#9a8fb0" font-family="sans-serif" font-style="italic">¡Crac!</text>
+  </g>
+</svg>
+
+
+<section id="guia" class="guia" hidden>
+  <p><b>El cuervo.</b> Cuando los agapornis se ponen de acuerdo, el cuervo lee la respuesta con desconfianza, grazna qué le parece flojo o sin comprobar y enseña 1 a 3 «objetos brillantes», datos llamativos de las fuentes aunque no sirvan para la pregunta. Después la ventana 2 busca en la web para comprobar su duda más importante y el resultado final lo tiene en cuenta. Usa la misma IA gratuita; si está saturada, el resultado sale igual sin su graznido.</p>
+  <p><b>Cómo funciona.</b> Escribes una pregunta en la ventana 1. La ventana 2 busca en la web abierta (DuckDuckGo, leyendo las primeras páginas) y en Wikipedia, redacta una respuesta con lo que encuentra y cita las fuentes. La ventana 1 la valora: si falta algo, repregunta y la ventana 2 busca de nuevo. Las iteraciones no tienen límite: sigue hasta que la ventana 1 queda satisfecha, hasta que pulses Parar o hasta que pulses Parar. Si todos los modelos gratuitos se saturan, espera y reintenta solo, sin rendirse (nunca hay pagos). Si un modelo gratuito se agota, cambia a otro conservando el contexto (modelos gratuitos de OpenRouter, Gemini gratuito y, como último recurso, Pollinations.ai, que no pide cuenta). Todos reciben la pregunta y los fragmentos hallados. La ventana compartida guarda el resultado depurado.</p>
+  <p><b>Límites.</b> La búsqueda web es gratuita y sin cuenta, así que tiene un tope de unas 20 peticiones por minuto y puede fallar a ratos; entonces usa solo Wikipedia y lo avisa. No accede a páginas que exijan registro ni a contenido de pago. Las dos voces son IA gratuita y pueden equivocarse; contrasta siempre con las fuentes. La pregunta y los fragmentos hallados se envían a un servicio de IA gratuito; no escribas datos personales. Si el cupo gratuito se agota, se detiene y lo dice; no hay pagos.</p>
+</section>
+
+<form id="form" class="entrada">
+  <label for="pregunta">Pregunta inicial</label>
+  <div class="fila">
+    <input id="pregunta" type="text" maxlength="400" placeholder="Escribe tu pregunta. Puedes adjuntar .txt, .md o .pdf" autocomplete="off">
+    <button id="btnAdjuntar" type="button" class="ghost" title="Adjuntar un archivo .txt, .md o .pdf">📎 Adjuntar</button>
+    <input id="archivo" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" hidden>
+    <button id="btnIniciar" type="submit">Empezar</button>
+    <button id="btnParar" type="button" class="ghost" disabled>Parar</button>
+    <button id="btnNuevo" type="button" class="ghost" title="Borra las dos ventanas y el resultado para empezar un diálogo nuevo">Nuevo diálogo</button>
+  </div>
+  <div id="adjunto" class="adjunto" hidden><span id="adjuntoNombre"></span> <button id="btnQuitar" type="button" class="ghost" aria-label="Quitar archivo">✕</button></div>
+  <div class="fila opciones">
+    <label for="rondas">Rondas</label>
+    <select id="rondas"><option value="0" selected>Sin límite</option><option>3</option><option>5</option><option>10</option></select>
+    <span id="ollamaEstado" class="oest" role="status" aria-live="polite">Ollama: comprobando…</span> <button id="btnOllama" type="button" class="ghost" title="Vuelve a comprobar si Ollama responde en este equipo">Comprobar Ollama</button>
+    <span id="ollamaBox" hidden><label for="ollamaSel">IA local (Ollama)</label> <select id="ollamaSel"></select></span>
+    <span id="estado" role="status" aria-live="polite"></span>
+  </div>
+</form>
+
+<main class="ventanas">
+  <section class="ventana" aria-labelledby="t1">
+    <h2 id="t1"><span class="punto p1"></span>Ventana 1 · Pregunta</h2>
+    <div id="v1" class="texto" tabindex="0"></div>
+  </section>
+  <section class="ventana" aria-labelledby="t2">
+    <h2 id="t2"><span class="punto p2"></span>Ventana 2 · Respuesta</h2>
+    <div id="v2" class="texto" tabindex="0"></div>
+  </section>
+</main>
+
+<section class="ventana resultados" aria-labelledby="t3">
+  <h2 id="t3"><span class="punto p3"></span>Resultados compartidos
+    <span class="acciones"><button id="btnCopiar" type="button" class="ghost" disabled>Copiar</button><button id="btnDescargar" type="button" class="ghost" disabled>Descargar .md</button></span>
+  </h2>
+  <div id="res" class="texto" tabindex="0"><p class="vacio">Aquí aparecerá la respuesta depurada, con sus fuentes.</p></div>
+</section>
+
+<section class="ventana cuervo" aria-labelledby="t4">
+  <h2 id="t4"><span class="punto p4"></span>El cuervo escéptico</h2>
+  <div id="cuervo" class="texto" tabindex="0"><p class="vacio">El cuervo vigila, callado, desde la rama de arriba.</p></div>
+</section>
+
+<footer>Fuentes: web abierta (DuckDuckGo) y Wikipedia (CC BY-SA). IA gratuita compartida. Nada se guarda fuera de esta página.</footer>
+<script type="module" src="app.js?v=23"></script>
+</body>
+</html>
